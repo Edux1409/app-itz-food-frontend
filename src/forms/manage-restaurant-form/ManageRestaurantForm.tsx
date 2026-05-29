@@ -44,7 +44,7 @@ export default function ManageRestaurantFrom({ onSave, isLoading, restaurante }:
             restaurantName: restaurante.restauranteName,
             city: restaurante.city,
             country: restaurante.country,
-            deliveryPrice: restaurante.deliveryPrice / 100,
+            deliveryPrice: restaurante.deliveryPrice,
             estimatedDeliveryTime: restaurante.estimatedDeliveryTime,
             cuisines: restaurante.cuisines,
             menuItems: restaurante.menuItems,
@@ -59,7 +59,7 @@ export default function ManageRestaurantFrom({ onSave, isLoading, restaurante }:
         formData.append("restauranteName", formDataJson.restaurantName);
         formData.append("city", formDataJson.city);
         formData.append("country", formDataJson.country);
-        formData.append("deliveryPrice", (formDataJson.deliveryPrice * 100).toString());
+        formData.append("deliveryPrice", formDataJson.deliveryPrice.toString());
         formData.append("estimatedDeliveryTime", formDataJson.estimatedDeliveryTime.toString());
 
         formDataJson.cuisines.forEach((cuisine) => {
