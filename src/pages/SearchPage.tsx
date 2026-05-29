@@ -26,15 +26,9 @@ export default function SearchPage() {
             selectedCuisines: [],
             sortOptions:"bestMatch"
         });
-
+        
 const [ isExpanded, setIsExpaded]=useState<boolean>(false);
  const { data: results, isLoading } = useSearchRestaurantes(searchState, city);
- const setPage = (page: number)=>{
-    setSearchState((prevstate)=>({
-        ...prevstate,
-        page
-    }))
- }
 
  //Funion setSortOptions reestablece los valores del ordenamiento
  const setSortOptions=(sortOptions: string)=>{
@@ -52,11 +46,18 @@ const [ isExpanded, setIsExpaded]=useState<boolean>(false);
                 page:1
             }))
         }
+        const setPage =(page:number)=>{
+            setSearchState((prevState)=>({
+                ...prevState,
+                page
+            }))
+        }
 
     const setSearchQuery = (searchFormData: SearchForm)=>{
         setSearchState((prevState)=>({
             ...prevState,
-            searchQuery: searchFormData.searchQuery
+            searchQuery: searchFormData.searchQuery,
+            page: 1,
         }))
 
     }
@@ -88,7 +89,7 @@ const [ isExpanded, setIsExpaded]=useState<boolean>(false);
         </div>
         <div id='main-content'
         className='flex flex-col gap-5'>
-            <SearchBar
+            <SearchBar 
             searchQuery={searchState.searchQuery}
             onSubmit={setSearchQuery}
             placeHolder='Busqueda por cocina o nombre del restaurate'
@@ -109,9 +110,9 @@ const [ isExpanded, setIsExpaded]=useState<boolean>(false);
                 ))
             }
             <PaginationSelector
-                page={results.pagination.page}
-                pages={results.pagination.pages}
-                onPageChange={setPage}
+            page={results.pagination.page}
+            pages={results.pagination.pages}
+            onPageChange={setPage}
             />
         </div>
        </div>
