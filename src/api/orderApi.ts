@@ -7,13 +7,13 @@ import type {CheckOutSessionRequest, CheckOutSesionResponse , Order, UpdateOrder
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-//Hook para crear un checkout en stripe 
+//Hook para crear un checkout en stripe
 export function useCreateCheckOutSession(){
     const queryClient = useQueryClient();
     const {getAccessTokenSilently} = useAuth0();
 
 
-    //Funcion para realizar la petición de una sesión de stripe en el backend 
+    //Funcion para realizar la petición de una sesión de stripe en el backend
     const createCheckOutSessionRequest =async (checkOutSessionRequest:CheckOutSessionRequest):Promise<any>=>{
         const acessToken = await getAccessTokenSilently();
 
@@ -45,11 +45,11 @@ export function useCreateCheckOutSession(){
         }
     })
 }
-//Hook para obtener las ordenes de un usuario del backend 
+//Hook para obtener las ordenes de un usuario del backend
 
 export function useGetOrders(){
     const {getAccessTokenSilently} = useAuth0();
-    //Funcion para obtener las ordenes de un usuario de backend 
+    //Funcion para obtener las ordenes de un usuario de backend
     const getOrdersRequest = async ():Promise<Order[]>=>{
         const acessToken = await getAccessTokenSilently();
         const res = await fetch(API_BASE_URL + '/api/order',{
@@ -69,13 +69,16 @@ export function useGetOrders(){
    })
 }
 //Hook para obtener todas las ordenes de un restaurante del backend
+//Hook para obtener todas las ordenes de un restaurante del backend
 export function useGetRestaurantOrders(){
     const {getAccessTokenSilently} = useAuth0();
 
-    //Función para obtener las ordenes de un restaurante del backend 
+    //Función para obtener las ordenes de un restaurante del backend
     const getRestaurantOrdersRequest = async ():Promise<Order[]>=>{
         const accessToken = await getAccessTokenSilently();
-        const res=await fetch(API_BASE_URL + '/api/order',{
+
+        // CORRECCIÓN 1: Agregamos /order al final de la ruta
+        const res=await fetch(API_BASE_URL + '/api/order/order',{
             method: 'GET',
             headers:{
                 authorization:'Bearer '+ accessToken,
@@ -85,15 +88,16 @@ export function useGetRestaurantOrders(){
         if(!res.ok)
             throw new Error('Error al obtener los datos del restaurante');
         return res.json();
-};//Fin de getRestaurantOrdersRequest
-return useQuery<Order[], Error>({
-    queryKey:['orders'],
-    queryFn:()=>getRestaurantOrdersRequest(),
-    refetchInterval: 5000
-});//Fin de return
-};//Fin de useGetRestaurantOrders
+    };//Fin de getRestaurantOrdersRequest
 
-//Hook para actualizar el status de una orden 
+    return useQuery<Order[], Error>({
+        // CORRECCIÓN 2: Cambiamos el queryKey para que no choque con las órdenes del cliente
+        queryKey:['restaurantOrders'],
+        queryFn:()=>getRestaurantOrdersRequest(),
+        refetchInterval: 5000
+    });//Fin de return
+};//Fin de useGetRestaurantOrders
+//Hook para actualizar el status de una orden
 export function useUpdateRestauranteOrder() {
     const queryClient = useQueryClient();
     const { getAccessTokenSilently } = useAuth0();
