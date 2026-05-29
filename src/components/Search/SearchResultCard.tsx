@@ -40,9 +40,9 @@ export default function SearchResultCard({restaurante}: Props) {
                     { restaurante.estimatedDeliveryTime } mins
                 </div>
                 <div className="flex items-center gap-1">
-                    <Banknote/>
-                    Entrega por ${restaurante.deliveryPrice}
-                </div>
+    <Banknote/>
+    Entrega por ${(restaurante.deliveryPrice / 100).toFixed(2)}
+</div>
             </div>
         </div>
         </div>

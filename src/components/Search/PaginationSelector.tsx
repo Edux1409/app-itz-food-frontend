@@ -14,7 +14,7 @@ type Props = {
 
   //Porr ejemplo , si pages = 3
   //pageNumbers = [1,2,3]
-  for (let i=1; i<pages; i++){
+  for (let i=1; i<=pages; i++){
     pageNumbers.push(i);
   }
     return (
