@@ -15,7 +15,7 @@ export default function OrderSummary({ restaurant, cartItems, removeFromCart }: 
     const total=cartItems.reduce(
         (total,cartItem)=> total + cartItem.price * cartItem.quantity,0
     );
-    const totalWithDelivery=total + restaurant.deliveryPrice / 100;
+    const totalWithDelivery=total + restaurant.deliveryPrice;
     return totalWithDelivery;
 }
 
