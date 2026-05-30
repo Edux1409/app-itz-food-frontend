@@ -53,10 +53,10 @@ export default function OrderSummary({ restaurant, cartItems, removeFromCart }: 
         <Separator/>
         <div className="flex justify-between mb-2 mt-2">
             <span>Costo de envio</span>
-            <span>${(restaurant.deliveryPrice / 100).toFixed(2)}</span>
+            <span>${(restaurant.deliveryPrice).toFixed(2)}</span>
         </div>
         <Separator/>
-       
+
       </CardContent>
     </>
   )
